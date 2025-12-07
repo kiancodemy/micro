@@ -1,7 +1,6 @@
 package com.main;
 
 import com.main.DTO.FraudResponse;
-import jakarta.persistence.PostRemove;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +15,7 @@ public class FraudController {
     @GetMapping("/{id}")
     public FraudResponse fraudChecker(@PathVariable("id") Long id) {
         boolean isFraud = fraudService.isFraud(id);
-        log.info("fraud check for customer {}", id);
+        log.info("fraud checked for customer {}", id);
         return new FraudResponse(isFraud);
     }
 

@@ -16,7 +16,7 @@ public class CustomerController {
     private final CustomerService customerService;
 
 
-    @PostMapping
+    @PostMapping("/register")
     public void NewCustomer(@RequestBody CustomerRequest customerRequest) {
         log.info("New Customer Request is {}", customerRequest);
         customerService.registerNewUser(customerRequest);
